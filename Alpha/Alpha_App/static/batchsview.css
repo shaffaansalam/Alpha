@@ -1,0 +1,116 @@
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+.data-table th, .data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.data-table th {
+  background: #00cec9;
+  color: white;
+  text-transform: uppercase;
+}
+
+.data-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Buttons */
+.btn-add, .btn-edit, .btn-delete, .btn-view {
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  color: white;
+  transition: background 0.3s;
+}
+
+.btn-add {
+  background: #00b894;
+}
+
+.btn-edit {
+  background: #0984e3;
+}
+
+.btn-delete {
+  background: #d63031;
+}
+
+.btn-view {
+  background: #6c5ce7;
+}
+
+.btn-add:hover { background: #019875; }
+.btn-edit:hover { background: #0771c4; }
+.btn-delete:hover { background: #b11f21; }
+.btn-view:hover { background: #5948c1; }
+
+/* Status Labels */
+.status {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.present {
+  background: #00b894;
+  color: white;
+}
+
+.absent {
+  background: #d63031;
+  color: white;
+}
+
+.holiday {
+  background: #fdcb6e;
+  color: #2d3436;
+}
+
+/* Headings */
+h2 {
+  color: #2d3436;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.dis{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-top: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #6b2d5c;
+  color: #fff;
+  margin-top: 180px;
+}
+
+@media (max-width: 768px) {
+  .batch-table, .student-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  th, td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .table-actions button, .table-actions a {
+    width: 100%;
+    font-size: 12px;
+  }
+}

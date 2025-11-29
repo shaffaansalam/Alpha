@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Create</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'student_create.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="student-create-container">
+  <div class="form-card">
+    <h2 class="form-title">Create New Student</h2>
+    <p class="form-subtitle">Fill in the details below to add a new student to the system.</p>
+
+    
+      <!-- {{ form.non_field_errors }}
+
+      <div class="form-group">
+        <label for="id_name">Batch Name</label>
+        {{ form.name }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_instructor">Instructor</label>
+        {{ form.instructor }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_start_date">Start Date</label>
+        {{ form.start_date }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_end_date">End Date</label>
+        {{ form.end_date }}
+      </div> -->
+
+  <form method="POST" class="batch-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="button-group">
+    <button type="submit" class="btn-submit">Add Student</button>
+    <a href="{% url 'student_create' %}" class="btn-cancel">Cancel</a>
+  </div>
+</form>
+
+   
+</div>
+</div>
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Batch</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'tutor_delete.css' %}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+{% block content %}
+<div class="delete-container">
+  <div class="delete-card">
+    <h2 class="delete-title">Delete Tutor</h2>
+    <p class="delete-message">Are you sure you want to delete the tutor "<strong>{{ tutor.name }}</strong>"?</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="button-group">
+        <button type="submit" class="btn-delete">Yes, Delete</button>
+        <a href="{% url 'tutor_list' %}" class="btn-cancel">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}
+</body>
+</html>

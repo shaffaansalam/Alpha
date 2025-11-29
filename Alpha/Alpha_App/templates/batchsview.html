@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'batchsview.css' %}" />
+</head>
+<body>
+  {% include 'navbar.html' %}
+    
+{% block content %}
+<div class="dis"></div>
+<h2>Students in {{ batch.name }}</h2>
+<div class="dis">
+<a href="{% url 'student_create' %}" class="btn btn-primary mb-3">Add Student</a>
+</div>
+<table class="table table-bordered">
+  <tr><th>Name</th><th>Contact</th><th>Actions</th></tr>
+  {% for student in students %}
+  <tr>
+    <td>{{ student.name }}</td>
+    <td>{{ student.contact }}</td>
+    <td>
+
+      <a href="{% url 'mark_attendance' batch.batch_id %}" class="btn btn-success">Mark Attendance </a>
+      <a href="{% url 'weekly_report' student.id %}" class="btn btn-success">Weekly Attendance </a>
+      <a href="{% url 'monthly_report' student.id %}" class="btn btn-success">Monthly Attendance </a>
+      <a href="{% url 'student_update' student.id %}" class="btn btn-warning btn-sm">Edit</a>
+      
+<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ student.student_id }}">
+  Delete
+</button>
+
+<div class="modal fade" id="deleteModal{{ student.student_id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ student.student_id }}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel{{ student.student_id }}">Delete Student</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong>{{ student.name }}</strong>?
+      </div>
+      <div class="modal-footer">
+        <form method="POST" action="{% url 'student_delete' id=student.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Yes, Delete</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
+    </td>
+  </tr>
+  {% endfor %}
+       </form>
+      </div>
+    </div>
+  </div>
+</div>
+</table>
+   
+{% endblock %}
+  <footer>
+    <p>© 2025 Academic Dashboard. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

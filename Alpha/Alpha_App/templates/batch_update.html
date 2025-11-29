@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Batch</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'batch_update.css' %}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+{% block content %}   
+<div class="container" style="padding-top: 35px; padding-bottom: 15px;" >     
+  <h2>Update Batch</h2>
+  <form method="POST" class="styled-form" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="name">Batch Name:</label>
+    <input type="text" id="name" name="name" value="{{ batch.name }}" required>
+
+<div class="mb-3">
+    <label for="tutor" class="form-label">Tutor</label>
+    <select name="tutor" id="tutor" class="form-select" required>
+        <option value="">-- Select Tutor --</option>
+        {% for t in tutors %}
+            <option value="{{ t.pk }}" {% if batch.tutor.pk == t.pk %}selected{% endif %}>
+                {{ t.name }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+<label for="start_date">Start Date:</label>
+    <input type="date" id="start_date" name="start_date" value="{{ batch.start_date }}" required>
+    <label for="end_date">End Date:</label>
+    <input type="date" id="end_date" name="end_date" value="{{ batch.end_date }}" required>
+
+<label for="image">Image:</label>
+
+{% if batch.image %}
+    <img src="{{ batch.image.url }}" width="120" class="mb-2">
+{% endif %}
+
+<input type="file" id="image" name="image" class="form-control">
+    <button type="submit" class="btn-save">Update Batch</button>
+  </form>
+</div>
+
+{% endblock %}
+
+{% include 'footer.html' %}
+</body>
+</html>

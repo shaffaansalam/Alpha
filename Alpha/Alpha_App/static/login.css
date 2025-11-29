@@ -1,0 +1,56 @@
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  padding-top: 150px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.btn {
+  font-weight: bold;
+}
+
+
+footer {
+  margin-top: auto;
+}
+
+@media (max-width: 576px) {
+  .login-card {
+    padding: 25px;
+  }
+}

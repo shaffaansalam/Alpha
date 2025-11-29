@@ -1,0 +1,52 @@
+.delete-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f8f9fa;
+}
+
+.delete-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  width: 400px;
+  text-align: center;
+}
+
+.delete-title {
+  color: #dc3545;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.delete-message {
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background-color: #6c757d;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-delete:hover { background-color: #b02a37; }
+.btn-cancel:hover { background-color: #565e64; }

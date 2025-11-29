@@ -1,0 +1,159 @@
+
+.al2{
+    font-weight: bold;
+}
+
+
+.first img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.content {
+    text-align: left;
+    margin-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.desc {
+    margin-top: 15px;
+    margin-bottom: 30px;
+    
+}
+
+.features-section {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+
+.feature-card h4 {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 15px;
+    color: #555;
+}
+
+.arrow {
+    font-size: 22px;
+    margin-top: 10px;
+    display: block;
+    color: #777;
+}
+
+.why2{
+    text-align: center;
+    font-weight: bold;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.al {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.about {
+    margin-top: 50px;
+}
+
+/* --------------------------
+    FEATURES
+--------------------------- */
+.feature-card {
+    background: #ffffff;
+    padding: 25px 15px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.yellow { background: #fff7d1; color: #f1c40f; }
+.purple { background: #f1e8ff; color: #8e44ad; }
+.green  { background: #e6ffd8; color: #27ae60; }
+.red    { background: #ffe5e5; color: #e74c3c; }
+
+/* --------------------------
+    RESPONSIVE BREAKPOINTS
+--------------------------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .content {
+    text-align: center;
+    margin-top: 20px;
+  }
+}
+
+
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+  .feature-card {
+    width: 100%;
+  }
+
+  .al{
+    padding-top: 40px;
+}
+  .desc {
+    font-size: x-small;
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 576px) {
+  .al {
+    font-size: 26px;
+  }
+  .al2 {
+    font-size: 22px;
+  }
+  .feature-card {
+    padding: 20px;
+  }
+}
+
+/* Laptop */
+
+@media (max-width: 1440px) {
+  .content {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .desc {
+    font-size: large;
+  }
+}

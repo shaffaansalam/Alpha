@@ -1,0 +1,154 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.table-table-bordered {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+.table-table-bordered th, .table-table-bordered td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.table-table-bordered th {
+  background: #6B47D8;
+  color: white;
+  text-transform: uppercase;
+}
+
+.table-table-bordered tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Buttons */
+.btn-add, .btn-edit, .btn-delete, .btn-view {
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  color: white;
+  transition: background 0.3s;
+}
+
+.btn-add {
+  background: #00b894;
+}
+
+.btn-edit {
+  background: #0984e3;
+}
+
+.btn-delete {
+  background: #d63031;
+}
+
+.btn-view {
+  background: #6c5ce7;
+}
+
+.btn-add:hover { background: #019875; }
+.btn-edit:hover { background: #0771c4; }
+.btn-delete:hover { background: #b11f21; }
+.btn-view:hover { background: #5948c1; }
+
+
+/* Headings */
+h2 {
+  color: #2d3436;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.dis{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.contact-banner {
+    display: flex;
+    width: 100%;
+    height: 300px;
+}
+
+.banner-left {
+    width: 50%;
+}
+
+.banner-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-right {
+    width: 50%;
+    background-color: #6B47D8;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.banner-right .subtitle {
+    font-size: 18px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+.banner-right .title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .contact-banner {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .banner-left,
+    .banner-right {
+        width: 100%;
+        height: auto;
+    }
+
+    .banner-right {
+        padding: 20px;
+    }
+
+    .banner-right .title {
+        font-size: 28px;
+    }
+}
+
+
+
+@media (max-width: 768px) {
+  .batch-table, .student-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  th, td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .table-actions button, .table-actions a {
+    width: 100%;
+    font-size: 12px;
+  }
+}

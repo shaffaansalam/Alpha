@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    /* Navbar fixed at top */
+    nav.navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    /* Footer fixed at bottom */
+    footer {
+      background: #632c65;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    /* Center the form vertically */
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 70px; /* space for navbar */
+      padding-bottom: 70px; /* space for footer */
+      padding-bottom: 5px;
+      padding-top: 5px;
+      
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding-bottom: 15px;
+      padding-top: 15px;
+      
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    label {
+      font-weight: 500;
+      color: #444;
+    }
+
+    .btn-primary {
+      background-color: #0066ff;
+      border: none;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background-color: #004de6;
+    }
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <div class="main-content">
+    <div class="register-container">
+      <h2>Tutor Registration</h2>
+      <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <!-- {{ form.non_field_errors }}
+
+        <div class="mb-3">
+          <label>Name</label>
+          {{ form.name }}
+        </div>
+        <div class="mb-3">
+          <label>Contact</label>
+          {{ form.contact }}
+        </div>
+        <div class="mb-3">
+          <label>Batch</label>
+          {{ form.batch }}
+        </div>
+        <div class="mb-3">
+          <label>Username</label>
+          {{ form.username }}
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          {{ form.password }}
+        </div>
+        <div class="mb-3">
+          <label>Confirm Password</label>
+          {{ form.confirm_password }}
+        </div> -->
+
+        <button type="submit" class="btn btn-primary w-100">Register</button>
+        <p class="text-center mt-3">
+          Already have an account? 
+          <a href="{% url 'tutor_login' %}" style="text-decoration:none; color:#0066ff;">Login here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batches</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="{% static 'batch_list.css' %}" />
+  </head>
+  <body>
+    {% include 'navbar.html' %} {% block content %}
+    <div class="dis"></div>
+
+    <div class="contact-banner">
+      <div class="banner-left">
+        <img
+          src="https://cms-resources.prd.timeshighereducation.com/sites/default/files/styles/featured_image/public/2024-04/iStock-1470543865.jpg?h=fe29bf0c&itok=PwiQ9P6y"
+          width="100"
+          height="200"
+          alt="batch"
+        />
+      </div>
+
+      <div class="banner-right">
+        <p class="subtitle">Get in touch</p>
+        <h1 class="title">Our Courses</h1>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <tr>
+        <th>ID</th>
+        <th>Batch Name</th>
+        <th>Tutors</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+      {% for batch in batches %}
+      <tr>
+        <td>{{ batch.batch_id }}</td>
+        <td>{{ batch.name }}</td>
+        <td>{{ batch.tutor }}</td>
+        <td>{{ batch.start_date }}</td>
+        <td>{{ batch.end_date }}</td>
+        <td>
+          {% if batch.image %}
+          <img
+            src="{{ batch.image.url }}"
+            width="100"
+            height="86"
+            style="object-fit: cover; border-radius: 8px"
+          />
+          {% else %} No Image {% endif %}
+        </td>
+
+        <td>
+          <a href="{% url 'batch_update' batch.batch_id %}" class="btn-edit"
+            >Edit</a
+          >
+          <a href="{% url 'batch_delete' batch.batch_id %}" class="btn-delete"
+            >Delete</a
+          >
+          <a href="{% url 'batchsview' batch.batch_id %}" class="btn-view"
+            >View Students</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% endblock %} {% include 'footer.html' %}
+  </body>
+</html>
